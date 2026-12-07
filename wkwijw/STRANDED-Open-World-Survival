@@ -1,0 +1,54 @@
+import sharp from "sharp";
+import fs from "node:fs";
+import path from "node:path";
+
+const output = process.argv[2] || "www/icons";
+
+const SIZE = [192, 512];
+
+const svg = `
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#183d32"/>
+      <stop offset="100%" stop-color="#081713"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe7a0"/>
+      <stop offset="100%" stop-color="#bd8735"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+
+  <circle cx="256" cy="210" r="120" fill="#d5a64d" opacity=".12"/>
+
+  <path d="M80 310 L180 190 L240 260 L300 170 L430 310 Z"
+        fill="#294d3e"/>
+
+  <path d="M80 310 L180 190 L240 260 L300 170 L430 310"
+        fill="none" stroke="url(#gold)" stroke-width="9"
+        stroke-linejoin="round"/>
+
+  <path d="M256 90 L256 150 M226 120 L286 120"
+        stroke="#f3d28a" stroke-width="8" stroke-linecap="round"/>
+
+  <text x="256" y="385" text-anchor="middle"
+        font-family="Arial, sans-serif" font-size="67"
+        font-weight="900" letter-spacing="7"
+        fill="url(#gold)">STRANDED</text>
+</svg>
+`;
+
+fs.mkdirSync(output, { recursive: true });
+
+for (const size of SIZE) {
+  await sharp(Buffer.from(svg))
+    .resize(size, size)
+    .png()
+    .toFile(path.join(output, `icon-${size}.png`));
+
+  console.log(`Created icon-${size}.png`);
+}
+
+console.log("STRANDED icons generated successfully.");
