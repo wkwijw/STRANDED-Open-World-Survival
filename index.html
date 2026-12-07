@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="STRANDED — explore a wild island, gather resources and build a shelter.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <title>STRANDED — Island Survival</title>
+</head>
+<body>
+  <main id="game-root">
+    <div id="game" aria-label="3D island game"></div>
+
+    <section id="top-hud" class="panel" aria-live="polite">
+      <div class="brand-row">
+        <strong>STRANDED</strong>
+        <span id="clock">DAY 1 · 08:00</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span>HEALTH</span>
+          <div class="bar"><i id="health-fill" class="health"></i></div>
+        </div>
+        <div class="stat">
+          <span>HUNGER</span>
+          <div class="bar"><i id="hunger-fill" class="hunger"></i></div>
+        </div>
+        <div class="stat">
+          <span>THIRST</span>
+          <div class="bar"><i id="thirst-fill" class="thirst"></i></div>
+        </div>
+        <div class="stat">
+          <span>STAMINA</span>
+          <div class="bar"><i id="stamina-fill" class="stamina"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission-panel" class="panel">
+      <small>YOUR OBJECTIVE</small>
+      <div id="mission-text">Explore the island and gather 5 wood.</div>
+    </section>
+
+    <section id="inventory-panel" class="panel">
+      <div class="panel-heading">
+        <strong>BACKPACK</strong>
+        <button id="inventory-toggle" class="tiny-button" aria-label="Toggle backpack">−</button>
+      </div>
+      <div id="inventory-list">Wood 0 · Stone 0 · Berries 0</div>
+      <div id="tool-line">Tool: none</div>
+      <div id="craft-actions">
+        <button id="craft-button">
+          Craft stone axe
+          <span>3 wood · 2 stone</span>
+        </button>
+        <button id="build-button">
+          Build shelter
+          <span>8 wood · 3 stone</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="center-hint">Explore the island</div>
+
+    <div id="joystick" aria-label="Movement joystick">
+      <div id="joystick-knob"></div>
+    </div>
+
+    <section id="action-buttons" aria-label="Game controls">
+      <button id="view-button" class="round-button">VIEW</button>
+      <button id="jump-button" class="round-button">JUMP</button>
+      <button id="run-button" class="round-button">RUN</button>
+      <button id="gather-button" class="action-button">GATHER</button>
+      <button id="eat-button" class="action-button">EAT</button>
+    </section>
+
+    <div id="loading-screen">
+      <div class="loader"></div>
+      <strong>STRANDED</strong>
+      <span>Building your island…</span>
+    </div>
+
+    <div id="rotate-note">For the best view, turn your phone sideways.</div>
+  </main>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
