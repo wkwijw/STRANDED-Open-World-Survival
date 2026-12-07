@@ -1,0 +1,12 @@
+{
+  "name": "STRANDED — Island Survival",
+  "short_name": "STRANDED",
+  "description": "Explore a wild island, gather resources and build a shelter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#10251f",
+  "theme_color": "#10251f",
+  "icons": []
+}
